@@ -1,0 +1,16 @@
+# Speech data and pilot outputs stay on the workstation.
+data/
+runs/
+pilot-*/
+*.pt
+*.tar.zst
+__pycache__/
+/build*/
+/corpus/
+/.venv/
+*.pth
+*.wav
+*.raw
+*.f32
+*.bin
+*.s16

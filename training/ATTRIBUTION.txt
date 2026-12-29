@@ -1,0 +1,12 @@
+LibriSpeech (c) 2014 by Vassil Panayotov
+https://www.openslr.org/12/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Panayotov, Chen, Povey and Khudanpur, LibriSpeech: An ASR corpus based on
+public domain audio books, ICASSP 2015. Source readings from LibriVox.
+
+These files are modified from the train-clean-100 and dev-clean FLACs.
+Processing includes high-pass filtering, peak control, resampling, TETRA
+ACELP encoding, decoded conditioning features, delay compensation,
+pre-emphasis and frame padding. Utterance identifiers are retained.

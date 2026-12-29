@@ -1,0 +1,18 @@
+OpenACELP-neural | TETRA FARGAN | 2026-12-28
+Architecture: Xiph Opus FARGAN, 817525 trainable parameters before freezing
+Opus revision: 503d81b138d76621aae4b12786e90de48aa8db3a
+Conditioning: 20 inputs at 100 Hz, 256 conditioning units, gamma 0.9
+Output: 16 kHz mono, 4 x 40 samples per feature row
+Weights: floating point, compiled into the decoder, no external model file
+Training corpus: LibriSpeech train-clean-100, 28539 utterances, 251 speakers
+Training split SHA256SUMS digest: 008318ac9777df789f24e4669c8348d52cfd8ad55032d7e24915909036f144d5
+Trainer: PyTorch 2.8.0+cu128, AMP, seed 2026
+Regression: 400 epochs, batch 7680, 122800 steps
+Adversarial: 50 epochs, batch 640, 43650 steps, 400 discriminator warm-up steps
+Adversarial optimizer updates: generator 43238, discriminator 43638
+Checkpoint: step-000000043650.pt
+Checkpoint SHA-256: 050c5619f76c380b4438144e319d655de15c62b318ec9717172d475606b3b4c6
+Export: generator.pt
+Export SHA-256: 906e88fbafe44037d59c42a37d038d0d09fbe304b148161f0d13a401ab1fada2
+C export: dnn/torch/fargan/dump_fargan_weights.py (unquantized)
+See SHA256SUMS for the two C files. The original PyTorch files are not included.
