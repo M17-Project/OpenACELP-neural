@@ -4,7 +4,6 @@ A 16 kHz neural speech decoder for TETRA full-rate voice frames. It accepts
 the same 137 bits per 30 ms as the standard OpenACELP decoder. The transmitter
 and the on-air format stay unchanged.
 
-[Listen to six voices](https://tetra-listening-room.mail169829.chatgpt.site/) ·
 [Model details](model/MODEL.txt) · [Training recipe](training/README.md)
 
 ## How it works
