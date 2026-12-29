@@ -32,11 +32,6 @@ trained for 400 regression epochs and 50 adversarial epochs on 100.59 hours
 of LibriSpeech English read speech. The 817,525-parameter [FARGAN](https://arxiv.org/abs/2405.21069)
 network comes from Xiph Opus. The C weights are compiled into the library.
 
-The listening room compares the PyTorch generator, its regression baseline,
-standard OpenACELP and the clean reference. Try the blind test with level
-matching on. The six excerpts come from dev-clean and contain no packet
-loss. They are a listening check, not a radio-channel benchmark.
-
 ## Building
 
 A C17 compiler and CMake 3.16 or later are sufficient. Both codecs and the
@@ -116,12 +111,12 @@ CTest covers reset, flushing, invalid padding, float and integer output,
 and a packed encoder-to-WAV round trip. For a comparison with the training
 model, see [Testing against PyTorch](training/README.md#testing-against-pytorch).
 
-On the six listening-room excerpts the portable and AVX2 builds both
-reproduced the stored feature rows byte for byte. After compensating for
-delay, the audio had zero sample lag against the PyTorch renders. Mean log
-spectral distance per excerpt ranged from 0.15 to 0.29 dB. The waveforms
-differ slightly because the autoregressive synthesizer accumulates rounding
-differences.
+We tested the portable and AVX2 builds on six LibriSpeech dev-clean excerpts
+without packet loss. Both builds reproduced the stored feature rows byte for
+byte. After delay compensation, the audio had zero sample lag relative to
+the PyTorch renders. Mean log spectral distance per excerpt ranged from
+0.15 to 0.29 dB. The waveforms differ slightly because the autoregressive
+synthesizer accumulates rounding differences.
 
 On one AMD Ryzen 5 7640U core with GCC 16.2, the portable build took
 0.84–0.87 ms and AVX2 took 0.51–0.53 ms of CPU time per 30 ms frame in
